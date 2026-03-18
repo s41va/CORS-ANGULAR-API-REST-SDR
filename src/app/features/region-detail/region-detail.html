@@ -1,0 +1,57 @@
+<section class="detail-container">
+ <div class="top-row">
+   <h2>Detalle de Comunidad Autónoma</h2>
+   <a routerLink="/regions" class="back-link">← Volver al listado</a>
+ </div>
+
+
+ @if (loading) {
+   <p class="info">Cargando detalle...</p>
+ }
+
+
+ @if (error) {
+   <p class="error-message" role="alert">{{ error }}</p>
+ }
+
+
+ @if (region) {
+   <div class="card">
+     <div class="row">
+       <span class="label">ID:</span>
+       <span class="value">{{ region.id }}</span>
+     </div>
+     <div class="row">
+       <span class="label">Código:</span>
+       <span class="value">{{ region.code }}</span>
+     </div>
+     <div class="row">
+       <span class="label">Nombre:</span>
+       <span class="value">{{ region.name }}</span>
+     </div>
+   </div>
+
+
+   <h3>Provincias ({{ region.provinces.length }})</h3>
+
+
+   <div class="card">
+     <table class="provinces-table">
+       <thead>
+         <tr>
+           <th>ID</th>
+           <th>Nombre</th>
+         </tr>
+       </thead>
+       <tbody>
+         @for (p of region.provinces; track p.id) {
+           <tr>
+             <td>{{ p.id }}</td>
+             <td>{{ p.name }}</td>
+           </tr>
+         }
+       </tbody>
+     </table>
+   </div>
+ }
+</section>

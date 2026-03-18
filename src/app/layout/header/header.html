@@ -1,0 +1,21 @@
+<header class="main-header">
+<div class="logo">
+  <a href="/">Salvador Diaz Román</a>
+</div>
+<nav class="navigation">
+  <ul class="nav-links">
+    <li><a routerLink="/">Inicio</a></li>
+    <li><a routerLink="/regions">Comunidades Autónomas</a></li>
+    <li><a routerLink="/login">Login</a></li>
+
+    @if(isLoggedIn$ | async){
+        <li><a routerLink="/regions">Comunidades Autonónomas</a></li>
+        <li><a routerLink="#" (click)="logout(); $event.preventDefault()"></a></li>
+    }@else {
+        <li><a routerLink="/login">Login</a></li>
+    }
+
+  </ul>
+  <button class="menu-toggle" aria-label="Open Menu">&#9776;</button>
+</nav>
+</header>

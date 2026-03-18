@@ -1,0 +1,49 @@
+<section class="regions-container">
+    <div class="title-row">
+        <h2>Comunidades Autónomas</h2>
+        <div class="actions">
+            <a routerLink="/regions/new" class="primary-link"></a>
+            <span class="meta">Total: <strong>{{ totalElements }}</strong></span>
+        </div>
+    </div>
+
+
+    @if (loading) {
+    <p class="info">Cargando regiones...</p>
+    }
+
+    <table mat-table [dataSource]="dataSource" matSort class="regions-table">
+
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="id">ID</th>
+            <td mat-cell *matCellDef="let r">{{ r.id }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="code">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="code">Código</th>
+            <td mat-cell *matCellDef="let r">{{ r.code }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header="name">Nombre</th>
+            <td mat-cell *matCellDef="let r">{{ r.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Acciones</th>
+            <td mat-cell *matCellDef="let r">
+                <a [routerLink]="['/regions', r.id]" class="action-link">Ver</a>
+                <a [routerLink]="['/region', r.id, 'edit']" class="action-link">Editar</a>
+                <button
+                    type="button"
+                    class="danger-btn"
+                    (click)="deleteRegion(r.id, r.code)">
+                    Borrar
+                </button>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+</section>
